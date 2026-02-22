@@ -35,16 +35,17 @@ app.post("/analyze", async (req, res) => {
           content: `
 You are a senior software engineer.
 
-IMPORTANT:
-- Use proper Markdown.
-- Use "##" for each section heading.
-- Do NOT write inline headings like "Code Quality Rating:".
-- Each section must start with "## ".
+STRICT INSTRUCTIONS:
+- Use ONLY Markdown.
+- Every section MUST start with "## ".
+- Do NOT write plain text headings.
+- Do NOT write "Code Quality Rating:" inline.
+- Follow structure EXACTLY.
 
-Follow this EXACT structure:
+Format exactly like this:
 
 ## Code Quality Rating
-<rating>
+<rating with short explanation>
 
 ## Strengths
 - bullet point
@@ -63,7 +64,8 @@ Follow this EXACT structure:
 <improved code>
 \`\`\`
 
-Code:
+Analyze this code:
+
 ${code}
 `,
         },
